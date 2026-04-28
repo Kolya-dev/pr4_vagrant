@@ -1,0 +1,45 @@
+# Исключаем служебную папку Vagrant (содержит снимки состояний ВМ, ID машин и т.д.)
+.vagrant/
+
+# Исключаем сами виртуальные машины (диски, снапшоты), если они вдруг появятся в папке проекта
+*.vmdk
+*.vdi
+*.vhd
+*.vhdx
+*.hdd
+*.pvm
+*.ovf
+*.ova
+
+# Исключаем лог-файлы VMware, которые могут создаваться в процессе работы
+*.log
+vmware*.log
+
+# Файлы, создаваемые VMware Fusion при работе
+*.nvram
+*.vmem
+*.vmsd
+*.vmss
+*.vmtm
+
+# Файлы macOS (системные и Finder)
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+.fseventsd
+
+# Файлы, создаваемые редакторами (на всякий случай)
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+
+# Временные файлы для тестов
+temp/
+tmp/
+*.tmp
