@@ -1,6 +1,6 @@
 Vagrant.configure("2") do |config|
   
-  # Базовый бокс (тот же, что работал)
+
   config.vm.box = "my-debian11"
   
   # Общая папка (ваша текущая папка будет доступна внутри ВМ как /vagrant)
@@ -25,7 +25,7 @@ Vagrant.configure("2") do |config|
   # ПЕРВАЯ ВИРТУАЛЬНАЯ МАШИНА
   config.vm.define "debian1" do |node1|
     node1.vm.hostname = "debian1"
-    node1.vm.network "private_network", ip: "192.168.56.11"
+    node1.vm.network "private_network", type: "dhcp"
     
     node1.vm.provider "vmware_desktop" do |vmware|
       vmware.memory = 1024
@@ -36,7 +36,7 @@ Vagrant.configure("2") do |config|
   # ВТОРАЯ ВИРТУАЛЬНАЯ МАШИНА
   config.vm.define "debian2" do |node2|
     node2.vm.hostname = "debian2"
-    node2.vm.network "private_network", ip: "192.168.56.12"
+    node2.vm.network "private_network", type: "dhcp"
     
     node2.vm.provider "vmware_desktop" do |vmware|
       vmware.memory = 1024
